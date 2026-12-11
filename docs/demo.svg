@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="722" height="638" viewBox="0 0 722 638">
+<g transform="translate(0,0)" font-family="'JetBrains Mono','SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="15">
+<rect width="722" height="638" rx="12" fill="#16161e"/>
+<rect width="722" height="36" rx="12" fill="#1f1f2b"/>
+<rect y="24" width="722" height="12" fill="#1f1f2b"/>
+<circle cx="22" cy="18" r="6" fill="#ff5f57"/>
+<circle cx="41.95" cy="18" r="6" fill="#febc2e"/>
+<circle cx="61.900000000000006" cy="18" r="6" fill="#28c840"/>
+<text x="361" y="22.95" text-anchor="middle" fill="#7a7a92" font-size="13">git commit · blocked by lockstep</text>
+<text x="22" y="71.0" xml:space="preserve"><tspan fill="#7a7a92"># Add a 'refunded' status on the backend... and nothing else.</tspan></text>
+<text x="22" y="93.5" xml:space="preserve"><tspan fill="#d68bff" font-weight="700">$</tspan><tspan fill="#e6e6ef"> git add -A</tspan></text>
+<text x="22" y="116.0" xml:space="preserve"><tspan fill="#d68bff" font-weight="700">$</tspan><tspan fill="#e6e6ef"> git commit -m 'Add refunded orders'</tspan></text>
+<text x="22" y="138.5" xml:space="preserve"><tspan fill="#e6e6ef" font-weight="700">lockstep</tspan><tspan fill="#e6e6ef"> </tspan><tspan fill="#7a7a92">·</tspan><tspan fill="#e6e6ef"> staged changes </tspan><tspan fill="#7a7a92">·</tspan><tspan fill="#e6e6ef"> 2 files changed</tspan></text>
+<text x="22" y="161.0" xml:space="preserve"></text>
+<text x="22" y="183.5" xml:space="preserve"><tspan fill="#ff6b81">✖</tspan><tspan fill="#e6e6ef"> </tspan><tspan fill="#e6e6ef" font-weight="700">order-status</tspan><tspan fill="#e6e6ef">  </tspan><tspan fill="#7a7a92">1 of 4 blocks changed, 3 left behind</tspan></text>
+<text x="22" y="206.0" xml:space="preserve"><tspan fill="#e6e6ef">    </tspan><tspan fill="#ff6b81">✖</tspan><tspan fill="#e6e6ef"> </tspan><tspan fill="#e6e6ef" font-weight="700">docs/orders.md:3-9        </tspan><tspan fill="#e6e6ef">  </tspan><tspan fill="#ff6b81">not updated</tspan></text>
+<text x="22" y="228.5" xml:space="preserve"><tspan fill="#e6e6ef">    </tspan><tspan fill="#5fe3a1">✔</tspan><tspan fill="#e6e6ef"> server/models/order.py:4-9  </tspan><tspan fill="#5fe3a1">changed</tspan></text>
+<text x="22" y="251.0" xml:space="preserve"><tspan fill="#e6e6ef">    </tspan><tspan fill="#ff6b81">✖</tspan><tspan fill="#e6e6ef"> </tspan><tspan fill="#e6e6ef" font-weight="700">web/src/order.ts:1-3      </tspan><tspan fill="#e6e6ef">  </tspan><tspan fill="#ff6b81">not updated</tspan></text>
+<text x="22" y="273.5" xml:space="preserve"><tspan fill="#e6e6ef">    </tspan><tspan fill="#ff6b81">✖</tspan><tspan fill="#e6e6ef"> </tspan><tspan fill="#e6e6ef" font-weight="700">web/src/order.ts:6-10     </tspan><tspan fill="#e6e6ef">  </tspan><tspan fill="#ff6b81">not updated</tspan></text>
+<text x="22" y="296.0" xml:space="preserve"></text>
+<text x="22" y="318.5" xml:space="preserve"><tspan fill="#5ccfe6">◆</tspan><tspan fill="#e6e6ef"> </tspan><tspan fill="#5ccfe6">history says these usually change together</tspan><tspan fill="#e6e6ef"> </tspan><tspan fill="#7a7a92">(hint only, not enforced)</tspan></text>
+<text x="22" y="341.0" xml:space="preserve"><tspan fill="#e6e6ef">    server/api.py </tspan><tspan fill="#7a7a92">→</tspan><tspan fill="#e6e6ef"> </tspan><tspan fill="#e6e6ef" font-weight="700">web/src/client.ts</tspan><tspan fill="#e6e6ef">  </tspan><tspan fill="#7a7a92">7/7 commits, 100%</tspan></text>
+<text x="22" y="363.5" xml:space="preserve"></text>
+<text x="22" y="386.0" xml:space="preserve"><tspan fill="#ff6b81">✖</tspan><tspan fill="#e6e6ef"> </tspan><tspan fill="#ff6b81" font-weight="700">out of lockstep: 1 group</tspan></text>
+<text x="22" y="408.5" xml:space="preserve"><tspan fill="#7a7a92">  Update the files above, or skip on purpose with a commit-message trailer:</tspan></text>
+<text x="22" y="431.0" xml:space="preserve"><tspan fill="#e6e6ef">    </tspan><tspan fill="#5ccfe6">Lockstep-Skip: order-status</tspan></text>
+<text x="22" y="453.5" xml:space="preserve"></text>
+<text x="22" y="476.0" xml:space="preserve"><tspan fill="#7a7a92"># lockstep blocked it. Ask what else moves with the model:</tspan></text>
+<text x="22" y="498.5" xml:space="preserve"><tspan fill="#d68bff" font-weight="700">$</tspan><tspan fill="#e6e6ef"> lockstep related server/models/order.py --no-history</tspan></text>
+<text x="22" y="521.0" xml:space="preserve"><tspan fill="#e6e6ef" font-weight="700">If you change</tspan><tspan fill="#e6e6ef"> </tspan><tspan fill="#5ccfe6">server/models/order.py</tspan><tspan fill="#e6e6ef" font-weight="700">, also look at:</tspan></text>
+<text x="22" y="543.5" xml:space="preserve"><tspan fill="#e6e6ef">  </tspan><tspan fill="#e6e6ef" font-weight="700">order-status</tspan><tspan fill="#e6e6ef">  </tspan><tspan fill="#7a7a92">(your block: lines 4-9)</tspan></text>
+<text x="22" y="566.0" xml:space="preserve"><tspan fill="#e6e6ef">    </tspan><tspan fill="#7a7a92">→</tspan><tspan fill="#e6e6ef"> docs/orders.md:3-9</tspan></text>
+<text x="22" y="588.5" xml:space="preserve"><tspan fill="#e6e6ef">    </tspan><tspan fill="#7a7a92">→</tspan><tspan fill="#e6e6ef"> web/src/order.ts:1-3</tspan></text>
+<text x="22" y="611.0" xml:space="preserve"><tspan fill="#e6e6ef">    </tspan><tspan fill="#7a7a92">→</tspan><tspan fill="#e6e6ef"> web/src/order.ts:6-10</tspan></text>
+</g>
+</svg>
