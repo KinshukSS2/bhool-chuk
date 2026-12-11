@@ -1,0 +1,54 @@
+{
+  "name": "bhool-chuk",
+  "version": "1.0.0",
+  "description": "bhool chuk leni deni? Not anymore. Catch 'changed it here, forgot it there' bugs. Link code across files and languages; lockstep blocks commits that update one side and not the other, and learns hidden links from your git history.",
+  "type": "module",
+  "bin": {
+    "lockstep": "bin/lockstep.js",
+    "git-lockstep": "bin/lockstep.js",
+    "bhool-chuk": "bin/lockstep.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "schema.json",
+    "action.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "lint:self": "node bin/lockstep.js lint",
+    "demo": "bash examples/demo.sh"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "bhool-chuk",
+    "lockstep",
+    "git",
+    "git-hook",
+    "commit-msg",
+    "lint",
+    "consistency",
+    "sync",
+    "co-change",
+    "ifchange-thenchange",
+    "code-review",
+    "ci",
+    "github-action",
+    "developer-tools"
+  ],
+  "author": "KinshukSS2",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KinshukSS2/bhool-chuk.git"
+  },
+  "homepage": "https://github.com/KinshukSS2/bhool-chuk#readme",
+  "bugs": "https://github.com/KinshukSS2/bhool-chuk/issues",
+  "lockstep": {
+    "ignore": ["test/**", "examples/**"]
+  }
+}
