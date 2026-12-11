@@ -302,3 +302,18 @@ test('works in a repo with no commits and outside a repo errors cleanly', () => 
   assert.equal(out.status, 2);
   assert.match(out.stderr, /Not inside a git repository/);
 });
+
+test('node_modules is never scanned, even when it is not gitignored', () => {
+  const r = repo();
+  r.write('a.js', [m('begin', 'g'), 'x', m('end', 'g')]).write('b.js', [m('begin', 'g'), 'y', m('end', 'g')]).commit();
+  r.write('node_modules/some-pkg/index.js', [m('begin', 'g'), 'vendored', m('end', 'g')]);
+  r.write('node_modules/some-pkg/lonely.js', [m('begin', 'other'), 'z', m('end', 'other')]);
+  const list = r.run('list', '--json');
+  const groups = JSON.parse(list.out).groups;
+  assert.deepEqual(Object.keys(groups), ['g']);
+  assert.deepEqual(groups.g.map((b) => b.file).sort(), ['a.js', 'b.js']);
+  r.write('a.js', [m('begin', 'g'), 'changed', m('end', 'g')]);
+  const { report } = r.json('check', '--no-hints');
+  assert.ok(!report.changedFiles.some((f) => f.startsWith('node_modules/')));
+  r.cleanup();
+});

@@ -1,6 +1,6 @@
 {
   "name": "bhool-chuk",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "bhool chuk leni deni? Not anymore. Catch 'changed it here, forgot it there' bugs. Link code across files and languages; lockstep blocks commits that update one side and not the other, and learns hidden links from your git history.",
   "type": "module",
   "bin": {

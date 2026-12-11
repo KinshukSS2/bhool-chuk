@@ -14,6 +14,9 @@ export const DEFAULT_MINE_IGNORE = [
   'CHANGELOG*', 'HISTORY*', '*.min.js', '*.min.css', '*.map', '*.snap', '__snapshots__/',
 ];
 
+/** Never scanned: dependencies and build caches that aren't the project's own code. */
+export const ALWAYS_IGNORE = ['**/node_modules/**', '**/bower_components/**', '**/.yarn/**', '**/.pnpm-store/**'];
+
 export const DEFAULTS = {
   ignore: [],
   rules: [],
@@ -59,12 +62,12 @@ function asList(v) {
 export function normalize(raw, where = 'config') {
   if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) throw new LockstepError(`${where}: expected a JSON object.`);
   const cfg = {
-    ignore: asList(raw.ignore),
+    ignore: [...ALWAYS_IGNORE, ...asList(raw.ignore)],
     mine: { ...DEFAULTS.mine, ...(raw.mine || {}) },
     hints: { ...DEFAULTS.hints, ...(raw.hints === false ? { enabled: false } : raw.hints || {}) },
     rules: [],
   };
-  cfg.mine.ignore = [...DEFAULT_MINE_IGNORE, ...asList(raw.mine?.ignore)];
+  cfg.mine.ignore = [...ALWAYS_IGNORE, ...DEFAULT_MINE_IGNORE, ...asList(raw.mine?.ignore)];
   const rules = raw.rules ?? [];
   if (!Array.isArray(rules)) throw new LockstepError(`${where}: "rules" must be an array.`);
   const seen = new Set();
