@@ -23,10 +23,13 @@ class OrderStatus(str, Enum):
 EOF
 cat > web/src/order.ts <<'EOF'
 // lockstep:begin order-status
-export type OrderStatus = 'pending' | 'paid' | 'shipped';
+export type OrderStatus =
+  | 'pending'
+  | 'paid'
+  | 'shipped';
 // lockstep:end order-status
 
-export const label: Record<OrderStatus, string> = {
+export const labels = {
   // lockstep:begin order-status
   pending: 'Waiting for payment',
   paid: 'Paid',
@@ -38,11 +41,11 @@ cat > docs/orders.md <<'EOF'
 # Orders
 
 <!-- lockstep:begin order-status -->
-| Status  | Meaning                    |
-| ------- | -------------------------- |
-| pending | created, not paid yet      |
-| paid    | payment captured           |
-| shipped | handed to the carrier      |
+| Status   | Meaning          |
+| -------- | ---------------- |
+| pending  | not paid yet     |
+| paid     | payment captured |
+| shipped  | with the carrier |
 <!-- lockstep:end order-status -->
 EOF
 cat > server/api.py <<'EOF'
