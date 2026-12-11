@@ -1,0 +1,48 @@
+name: bhool-chuk (lockstep)
+description: Fail pull requests that change one side of linked code but not the other.
+author: KinshukSS2
+branding:
+  icon: link
+  color: purple
+
+inputs:
+  base:
+    description: Base ref to compare against. Defaults to the pull request's base commit, or the previous commit on push.
+    required: false
+    default: ''
+  hints:
+    description: Show git-history hints as notices ("true"/"false").
+    required: false
+    default: 'true'
+  args:
+    description: Extra arguments for "lockstep check".
+    required: false
+    default: ''
+
+runs:
+  using: composite
+  steps:
+    - name: lockstep check
+      shell: bash
+      env:
+        INPUT_BASE: ${{ inputs.base }}
+        INPUT_HINTS: ${{ inputs.hints }}
+        INPUT_ARGS: ${{ inputs.args }}
+        PR_BASE: ${{ github.event.pull_request.base.sha }}
+        PUSH_BEFORE: ${{ github.event.before }}
+      run: |
+        base="$INPUT_BASE"
+        if [ -z "$base" ]; then base="$PR_BASE"; fi
+        if [ -z "$base" ] && [ -n "$PUSH_BEFORE" ] && [ "$PUSH_BEFORE" != "0000000000000000000000000000000000000000" ]; then base="$PUSH_BEFORE"; fi
+        if [ -z "$base" ]; then base="HEAD~1"; fi
+        if ! git rev-parse --verify --quiet "$base^{commit}" >/dev/null; then
+          git fetch --no-tags --depth=200 origin "$base" || true
+        fi
+        if ! git rev-parse --verify --quiet "$base^{commit}" >/dev/null; then
+          echo "::notice title=lockstep::No base commit to compare against ($base); skipping. Use actions/checkout with fetch-depth: 0."
+          exit 0
+        fi
+        hints=""
+        if [ "$INPUT_HINTS" = "false" ]; then hints="--no-hints"; fi
+        # shellcheck disable=SC2086
+        node "${{ github.action_path }}/bin/lockstep.js" check --base "$base" --format github $hints $INPUT_ARGS
