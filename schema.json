@@ -1,0 +1,68 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "lockstep configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "ignore": {
+      "description": "Globs of files lockstep never looks at.",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "rules": {
+      "description": "Path rules: when a file matching `when` changes, a file matching each `then` must change too.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["when", "then"],
+        "properties": {
+          "name": { "type": "string", "description": "Shown in output and used in Lockstep-Skip trailers." },
+          "when": { "$ref": "#/definitions/globs", "description": "Glob(s). Use <name> to capture a path segment, e.g. src/models/<model>.ts" },
+          "then": { "$ref": "#/definitions/globs", "description": "Glob(s) that must have a change. <name> is replaced with the captured value." },
+          "unless": { "$ref": "#/definitions/globs", "description": "Changed files matching these never trigger the rule." },
+          "ifExists": { "type": "boolean", "default": false, "description": "Only enforce when a file matching `then` exists." },
+          "severity": { "enum": ["error", "warn"], "default": "error" },
+          "message": { "type": "string", "description": "Extra advice shown when the rule fails." }
+        }
+      }
+    },
+    "hints": {
+      "description": "Soft hints learned from git history during `lockstep check`. Set to false to disable.",
+      "oneOf": [
+        { "type": "boolean", "enum": [false] },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean", "default": true },
+            "minSupport": { "type": "integer", "minimum": 1, "default": 4 },
+            "minConfidence": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.8 },
+            "max": { "type": "integer", "minimum": 0, "default": 5 }
+          }
+        }
+      ]
+    },
+    "mine": {
+      "description": "Settings for learning couplings from git history.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lookback": { "type": "integer", "minimum": 1, "default": 1000 },
+        "minSupport": { "type": "integer", "minimum": 1, "default": 3 },
+        "minConfidence": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.7 },
+        "maxCommitSize": { "type": "integer", "minimum": 2, "default": 25, "description": "Ignore commits touching more files than this (formatting sweeps, vendoring)." },
+        "ignore": { "type": "array", "items": { "type": "string" }, "description": "Extra globs to leave out of mining (lockfiles are already excluded)." }
+      }
+    }
+  },
+  "definitions": {
+    "globs": {
+      "oneOf": [
+        { "type": "string" },
+        { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+      ]
+    }
+  }
+}
