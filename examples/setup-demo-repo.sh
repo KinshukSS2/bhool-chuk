@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the demo repository used by examples/demo.sh and scripts/render-video.js.
+# Build the demo repository used by examples/demo.sh.
 #   bash examples/setup-demo-repo.sh <empty-dir>
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

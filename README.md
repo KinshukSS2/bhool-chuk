@@ -5,8 +5,6 @@
 
 **Catch the "changed it here, forgot it there" bugs before they're committed.** The CLI is called `lockstep`.
 
-▶ **[Watch the 35-second demo, with sound](docs/demo.mp4)**
-
 You add a status to the backend enum, and the frontend type, the label map and the API docs never hear about it.
 You bump a constant in Go and forget the copy in the Python worker. You add a CLI flag and the README goes stale.
 Linters can't see this because it spans files and languages. Tests only catch it if someone wrote one. Review catches it when the reviewer happens to remember.
